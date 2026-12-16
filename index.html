@@ -3,16 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" id="themeColorMeta" content="#faf8f5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>SASTRA Travel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      /* Light Mode: Warm Ivory + Cobalt Blue */
+      --bg: #faf8f5;
+      --surface: #faf8f5;
+      --surface-elevated: #f2eee6;
+      --surface-soft: #eae5da;
+      --border: rgba(0, 71, 171, 0.22);
+      --border-strong: rgba(0, 71, 171, 0.52);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #5b6475;
+      --accent: #0047ab;
+      --accent-hover: #003580;
+      --accent-ink: #ffffff;
+      --accent-text: #0047ab;
+      --accent-soft: rgba(0, 71, 171, 0.10);
+      --danger: #dc2626;
+      --danger-solid: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --gender-male-bg: rgba(0, 71, 171, 0.10);
+      --gender-male-text: #0047ab;
+      --gender-male-border: rgba(0, 71, 171, 0.28);
+      --gender-female-bg: rgba(190, 24, 93, 0.10);
+      --gender-female-text: #be185d;
+      --gender-female-border: rgba(190, 24, 93, 0.28);
+      --you-bg: rgba(180, 83, 9, 0.11);
+      --you-text: #b45309;
+      --you-border: rgba(180, 83, 9, 0.28);
+      --backdrop: rgba(15, 23, 42, 0.55);
+      --footer-text: rgba(91, 100, 117, 0.65);
+      --radius: 20px;
+      --font-display: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --theme-ease: background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode: Pure OLED Black + Warm Ivory */
       --bg: #000000;
+      --surface: #000000;
       --surface-elevated: #0d0c0a;
       --surface-soft: #171613;
       --border: rgba(245, 242, 235, 0.22);
@@ -20,36 +61,77 @@
       --text: #faf8f5;
       --text-soft: #e7e3da;
       --muted: #9e998e;
-      --ivory: #f5f2eb;
-      --ivory-bright: #ffffff;
-      --ivory-ink: #0a0908;
-      --ivory-soft: rgba(245, 242, 235, 0.12);
+      --accent: #f5f2eb;
+      --accent-hover: #ffffff;
+      --accent-ink: #0a0908;
+      --accent-text: #f5f2eb;
+      --accent-soft: rgba(245, 242, 235, 0.12);
       --danger: #fca5a5;
       --danger-solid: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.14);
-      --radius: 20px;
-      --font-display: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --gender-male-bg: rgba(125, 211, 252, 0.14);
+      --gender-male-text: #bae6fd;
+      --gender-male-border: rgba(125, 211, 252, 0.3);
+      --gender-female-bg: rgba(249, 168, 212, 0.14);
+      --gender-female-text: #fbcfe8;
+      --gender-female-border: rgba(249, 168, 212, 0.3);
+      --you-bg: rgba(253, 230, 138, 0.14);
+      --you-text: #fde68a;
+      --you-border: rgba(253, 230, 138, 0.3);
+      --backdrop: rgba(0, 0, 0, 0.85);
+      --footer-text: rgba(158, 153, 142, 0.45);
+      color-scheme: dark;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    body,
+    header,
+    .filter-bar,
+    .card,
+    .route-box,
+    .stat-box,
+    .notes,
+    .btn,
+    .chip,
+    .sub-filters select,
+    .sub-filters input[type="date"],
+    .mine-toggle,
+    .sastra-pill,
+    .avatar,
+    .verified-badge,
+    .gender-badge,
+    .you-badge,
+    .mode-pill,
+    .empty,
+    .fab-wrap,
+    .sheet,
+    .dialog,
+    .field input,
+    .field select,
+    .field textarea,
+    .profile-avatar,
+    .p-stat,
+    .mini-trip,
+    .mini-trip-tag {
+      transition: var(--theme-ease), transform 0.14s ease, opacity 0.15s ease;
+    }
+
     body {
       margin: 0;
       font-family: var(--font-body);
-      background: #000000;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100dvh;
       padding-bottom: calc(108px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
-      color-scheme: dark;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: #000000;
+      background-color: var(--surface);
       border-bottom: 1px solid var(--border);
     }
 
@@ -60,7 +142,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand { min-width: 0; }
@@ -68,10 +150,10 @@
     .brand h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       line-height: 1.2;
       font-weight: 800;
-      color: var(--ivory);
+      color: var(--accent-text);
       letter-spacing: -0.02em;
     }
 
@@ -93,59 +175,74 @@
       text-decoration-color: var(--border-strong);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .btn {
       border: none;
       border-radius: 13px;
-      min-height: 40px;
-      padding: 0 15px;
-      font-size: 0.84rem;
+      min-height: 38px;
+      padding: 0 14px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       text-decoration: none;
       font-family: inherit;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
 
-    .btn-ivory {
-      background: var(--ivory);
-      color: var(--ivory-ink);
-      border: 1px solid var(--ivory-bright);
+    .btn-theme {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--border);
+      padding: 0 11px;
+      font-size: 0.78rem;
     }
-    .btn-ivory:hover { background: var(--ivory-bright); }
+    .btn-theme:hover { border-color: var(--border-strong); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+    .btn-accent:hover { background-color: var(--accent-hover); }
 
     .btn-outline {
-      background: #000000;
+      background-color: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
     .btn-outline:hover {
       border-color: var(--border-strong);
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
     }
 
     .btn-wa {
-      background: var(--ivory);
-      color: var(--ivory-ink);
+      background-color: var(--accent);
+      color: var(--accent-ink);
       width: 100%;
       min-height: 46px;
       border-radius: 14px;
       font-size: 0.9rem;
       font-weight: 700;
     }
-    .btn-wa:hover { background: var(--ivory-bright); }
+    .btn-wa:hover { background-color: var(--accent-hover); }
 
     .btn-danger-soft {
-      background: var(--danger-soft);
+      background-color: var(--danger-soft);
       color: var(--danger);
-      border: 1px solid rgba(252, 165, 165, 0.3);
+      border: 1px solid rgba(220, 38, 38, 0.3);
       min-height: 34px;
       padding: 0 12px;
       font-size: 0.78rem;
@@ -153,14 +250,14 @@
     }
 
     .btn-danger-solid {
-      background: var(--danger-solid);
+      background-color: var(--danger-solid);
       color: #ffffff;
       min-height: 44px;
       border-radius: 12px;
     }
 
     .filter-bar {
-      background: #000000;
+      background-color: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px 14px;
     }
@@ -188,7 +285,7 @@
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #000000;
+      background-color: var(--surface);
       color: var(--text-soft);
       font-size: 0.8rem;
       font-weight: 600;
@@ -199,13 +296,13 @@
 
     .chip:hover {
       border-color: var(--border-strong);
-      color: var(--ivory);
+      color: var(--accent-text);
     }
 
     .chip.active {
-      background: var(--ivory);
-      color: var(--ivory-ink);
-      border-color: var(--ivory);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
       font-weight: 700;
     }
 
@@ -222,7 +319,7 @@
       padding: 0 11px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      background: #000000;
+      background-color: var(--surface);
       color: var(--text);
       font-size: 0.8rem;
       font-weight: 500;
@@ -235,7 +332,7 @@
       padding: 0 12px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      background: #000000;
+      background-color: var(--surface);
       color: var(--text-soft);
       font-size: 0.8rem;
       font-weight: 600;
@@ -247,9 +344,9 @@
 
     .mine-toggle.visible { display: inline-flex; align-items: center; gap: 6px; }
     .mine-toggle.active {
-      background: var(--ivory-soft);
+      background-color: var(--accent-soft);
       border-color: var(--border-strong);
-      color: var(--ivory);
+      color: var(--accent-text);
     }
 
     .sastra-pill {
@@ -260,9 +357,9 @@
       min-height: 33px;
       padding: 0 11px;
       border-radius: 999px;
-      background: var(--ivory-soft);
+      background-color: var(--accent-soft);
       border: 1px solid var(--border);
-      color: var(--ivory);
+      color: var(--accent-text);
       font-size: 0.75rem;
       font-weight: 700;
       white-space: nowrap;
@@ -275,20 +372,20 @@
     }
 
     .notice {
-      background: var(--ivory-soft);
+      background-color: var(--accent-soft);
       border: 1px solid var(--border-strong);
-      color: var(--ivory);
+      color: var(--accent-text);
       padding: 12px 14px;
       border-radius: 14px;
       font-size: 0.84rem;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 14px;
       display: none;
     }
 
     .notice.error {
-      background: var(--danger-soft);
-      border-color: rgba(252, 165, 165, 0.4);
+      background-color: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.4);
       color: var(--danger);
     }
 
@@ -306,7 +403,7 @@
     .a2hs-btn {
       background: none;
       border: none;
-      color: var(--ivory);
+      color: var(--accent-text);
       font-weight: 700;
       font-size: 0.8rem;
       font-family: inherit;
@@ -325,7 +422,7 @@
     }
 
     .card {
-      background: #000000;
+      background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
@@ -347,16 +444,15 @@
       flex: 1;
       cursor: pointer;
       border-radius: 12px;
-      transition: opacity 0.15s ease;
     }
-    .poster-info:hover { opacity: 0.85; }
+    .poster-info:hover { opacity: 0.82; }
 
     .avatar {
       width: 42px;
       height: 42px;
       border-radius: 13px;
-      background: var(--ivory-soft);
-      color: var(--ivory);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 0.88rem;
@@ -389,8 +485,8 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--ivory-soft);
-      color: var(--ivory);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
       border: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -406,15 +502,15 @@
     }
 
     .gender-badge.male {
-      background: rgba(125, 211, 252, 0.14);
-      color: #bae6fd;
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      background-color: var(--gender-male-bg);
+      color: var(--gender-male-text);
+      border: 1px solid var(--gender-male-border);
     }
 
     .gender-badge.female {
-      background: rgba(249, 168, 212, 0.14);
-      color: #fbcfe8;
-      border: 1px solid rgba(249, 168, 212, 0.3);
+      background-color: var(--gender-female-bg);
+      color: var(--gender-female-text);
+      border: 1px solid var(--gender-female-border);
     }
 
     .you-badge {
@@ -422,9 +518,9 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(253, 230, 138, 0.14);
-      color: #fde68a;
-      border: 1px solid rgba(253, 230, 138, 0.3);
+      background-color: var(--you-bg);
+      color: var(--you-text);
+      border: 1px solid var(--you-border);
       white-space: nowrap;
     }
 
@@ -447,14 +543,14 @@
       font-weight: 600;
       padding: 6px 11px;
       border-radius: 999px;
-      background: var(--surface-soft);
+      background-color: var(--surface-soft);
       color: var(--text-soft);
       border: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .route-box {
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 13px 15px;
@@ -471,7 +567,7 @@
       top: 22px;
       bottom: 22px;
       width: 2px;
-      background: var(--border-strong);
+      background-color: var(--border-strong);
     }
 
     .route-step {
@@ -489,8 +585,8 @@
       position: relative;
       z-index: 2;
     }
-    .dot.from { background: var(--muted); }
-    .dot.to { background: var(--ivory); }
+    .dot.from { background-color: var(--muted); }
+    .dot.to { background-color: var(--accent-text); }
 
     .from-text { color: var(--text-soft); font-weight: 500; font-size: 0.84rem; }
     .to-text {
@@ -509,7 +605,7 @@
     }
 
     .stat-box {
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 10px;
@@ -533,7 +629,7 @@
       color: var(--text);
     }
 
-    .stat-val.ivory { color: var(--ivory); }
+    .stat-val.accent { color: var(--accent-text); }
 
     .stat-sub {
       font-size: 0.72rem;
@@ -546,11 +642,11 @@
       color: var(--text-soft);
       margin: 0 0 14px;
       line-height: 1.45;
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
       padding: 10px 12px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      border-left: 3px solid var(--ivory);
+      border-left: 3px solid var(--accent);
     }
 
     .card-actions { display: flex; flex-direction: column; gap: 10px; }
@@ -569,21 +665,21 @@
       text-align: center;
       color: var(--muted);
       padding: 52px 20px;
-      background: #000000;
+      background-color: var(--surface);
       border-radius: var(--radius);
       border: 1px dashed var(--border-strong);
       font-size: 0.9rem;
       line-height: 1.65;
     }
 
-    .empty strong { color: var(--ivory); }
+    .empty strong { color: var(--accent-text); }
 
     .subtle-footer {
       text-align: center;
       margin-top: 32px;
       padding: 8px 0 4px;
       font-size: 0.68rem;
-      color: rgba(158, 153, 142, 0.45);
+      color: var(--footer-text);
       letter-spacing: 0.01em;
     }
 
@@ -593,7 +689,7 @@
       right: 0;
       bottom: 0;
       padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-      background: #000000;
+      background-color: var(--surface);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: center;
@@ -615,7 +711,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background-color: var(--backdrop);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -630,7 +726,7 @@
       max-width: 720px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: #000000;
+      background-color: var(--surface);
       border-top: 1px solid var(--border-strong);
       border-radius: 26px 26px 0 0;
       padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
@@ -639,7 +735,7 @@
     .dialog {
       width: 100%;
       max-width: 380px;
-      background: #000000;
+      background-color: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 22px;
@@ -667,7 +763,7 @@
       font-family: var(--font-display);
       font-size: 1.12rem;
       font-weight: 800;
-      color: var(--ivory);
+      color: var(--accent-text);
     }
 
     .field { margin-bottom: 12px; }
@@ -685,7 +781,7 @@
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
       color: var(--text);
       font-size: 16px;
       font-family: inherit;
@@ -693,7 +789,7 @@
     }
 
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--ivory);
+      border-color: var(--accent);
     }
 
     .row-2 {
@@ -702,7 +798,7 @@
       gap: 10px;
     }
 
-    /* Instagram-style Student Profile */
+    /* Student Profile Sheet */
     .profile-top {
       display: flex;
       align-items: center;
@@ -714,9 +810,9 @@
       width: 68px;
       height: 68px;
       border-radius: 22px;
-      background: var(--ivory-soft);
+      background-color: var(--accent-soft);
       border: 1.5px solid var(--border-strong);
-      color: var(--ivory);
+      color: var(--accent-text);
       font-family: var(--font-display);
       font-size: 1.45rem;
       font-weight: 800;
@@ -749,7 +845,7 @@
     }
 
     .p-stat {
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 8px;
@@ -760,7 +856,7 @@
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--ivory);
+      color: var(--accent-text);
     }
 
     .p-stat-label {
@@ -780,7 +876,7 @@
     }
 
     .mini-trip {
-      background: var(--surface-elevated);
+      background-color: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
@@ -811,13 +907,13 @@
       border-radius: 999px;
       white-space: nowrap;
       border: 1px solid var(--border);
-      color: var(--ivory);
-      background: var(--ivory-soft);
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
     }
 
     .mini-trip-tag.past {
       color: var(--muted);
-      background: transparent;
+      background-color: transparent;
     }
   </style>
 </head>
@@ -828,7 +924,10 @@
         <h1>SASTRA Travel</h1>
         <p id="userStatus">Sign in with @sastra.ac.in</p>
       </div>
-      <button id="authBtn" class="btn btn-outline">Sign In</button>
+      <div class="header-actions">
+        <button id="themeBtn" class="btn btn-theme" aria-label="Toggle color mode">Dark</button>
+        <button id="authBtn" class="btn btn-outline">Sign In</button>
+      </div>
     </div>
   </header>
 
@@ -837,7 +936,9 @@
       <div class="dest-chips" id="destFilters">
         <button class="chip active" data-dest="All">All</button>
         <button class="chip" data-dest="Trichy Airport / Jn">Trichy Airport / Jn</button>
-        <button class="chip" data-dest="Thanjavur Jn / Bus Stand">Thanjavur Jn / Bus Stand</button>
+        <button class="chip" data-dest="Thanjavur Old Bus Stand">Thanjavur Old Bus Stand</button>
+        <button class="chip" data-dest="Thanjavur New Bus Stand">Thanjavur New Bus Stand</button>
+        <button class="chip" data-dest="Thanjavur Railway Jn">Thanjavur Railway Jn</button>
         <button class="chip" data-dest="Chennai">Chennai</button>
         <button class="chip" data-dest="Bengaluru">Bengaluru</button>
         <button class="chip" data-dest="Coimbatore">Coimbatore</button>
@@ -886,7 +987,7 @@
   </main>
 
   <div class="fab-wrap">
-    <button id="openModalBtn" class="btn btn-ivory">+ Post a Trip</button>
+    <button id="openModalBtn" class="btn btn-accent">+ Post a Trip</button>
   </div>
 
   <!-- Post a Trip Sheet -->
@@ -900,14 +1001,23 @@
         <div class="row-2">
           <div class="field">
             <label for="fromPlace">From</label>
-            <input id="fromPlace" required value="SASTRA Main Gate" />
+            <input id="fromPlace" list="fromSuggestions" required value="SASTRA Main Gate" />
+            <datalist id="fromSuggestions">
+              <option value="SASTRA Main Gate"></option>
+              <option value="Thanjavur Old Bus Stand"></option>
+              <option value="Thanjavur New Bus Stand"></option>
+              <option value="Thanjavur Railway Jn"></option>
+              <option value="Trichy Airport / Jn"></option>
+            </datalist>
           </div>
           <div class="field">
             <label for="toPlace">To (Destination)</label>
-            <input id="toPlace" list="destSuggestions" required placeholder="e.g. Thanjavur Jn / Bus Stand" />
+            <input id="toPlace" list="destSuggestions" required placeholder="e.g. Thanjavur New Bus Stand" />
             <datalist id="destSuggestions">
               <option value="Trichy Airport / Jn"></option>
-              <option value="Thanjavur Jn / Bus Stand"></option>
+              <option value="Thanjavur Old Bus Stand"></option>
+              <option value="Thanjavur New Bus Stand"></option>
+              <option value="Thanjavur Railway Jn"></option>
               <option value="Chennai"></option>
               <option value="Bengaluru"></option>
               <option value="Coimbatore"></option>
@@ -974,7 +1084,7 @@
           <textarea id="notes" rows="2" placeholder="Train number, luggage space, pickup point..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-ivory" style="width:100%;min-height:48px;border-radius:14px;">Publish Trip</button>
+        <button type="submit" class="btn btn-accent" style="width:100%;min-height:48px;border-radius:14px;">Publish Trip</button>
       </form>
     </div>
   </div>
@@ -1033,6 +1143,8 @@
     let pendingDeleteId = null;
     let deferredPrompt = null;
 
+    const themeBtn = document.getElementById("themeBtn");
+    const themeColorMeta = document.getElementById("themeColorMeta");
     const authBtn = document.getElementById("authBtn");
     const userStatus = document.getElementById("userStatus");
     const notice = document.getElementById("notice");
@@ -1054,6 +1166,27 @@
     const profileModal = document.getElementById("profileModal");
     const closeProfileBtn = document.getElementById("closeProfileBtn");
     const profileBody = document.getElementById("profileBody");
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      if (isDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light`;
+        themeColorMeta.setAttribute("content", "#000000");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark`;
+        themeColorMeta.setAttribute("content", "#faf8f5");
+      }
+      localStorage.setItem("sastra_travel_theme", isDark ? "dark" : "light");
+    }
+
+    applyTheme(localStorage.getItem("sastra_travel_theme") || "light");
+
+    themeBtn.addEventListener("click", () => {
+      const isCurrentlyDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isCurrentlyDark ? "light" : "dark");
+    });
 
     const todayStr = new Date().toISOString().split("T")[0];
     travelDateInput.min = todayStr;
@@ -1415,7 +1548,7 @@
               </div>
               <div class="stat-box">
                 <div class="stat-label">Availability</div>
-                <div class="stat-val ivory">${escapeHtml(t.seats)} seats open</div>
+                <div class="stat-val accent">${escapeHtml(t.seats)} seats open</div>
                 <div class="stat-sub">Co-travelers</div>
               </div>
               <div class="stat-box">
